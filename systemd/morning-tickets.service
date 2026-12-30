@@ -1,0 +1,19 @@
+[Unit]
+Description=Print Spanish morning and task tickets
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=morning-tickets
+Group=morning-tickets
+WorkingDirectory=/opt/morning-tickets
+ExecStart=/opt/morning-tickets/.venv/bin/morning-tickets run --config /etc/morning-tickets/config.toml
+StateDirectory=morning-tickets
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=5min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict

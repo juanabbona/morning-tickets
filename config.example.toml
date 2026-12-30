@@ -1,0 +1,26 @@
+[location]
+city = "YOUR_CITY"            # Config metadata; not printed
+latitude = "YOUR_LATITUDE"    # Replace with a number, without quotes
+longitude = "YOUR_LONGITUDE"  # Replace with a number, without quotes
+timezone = "Area/City"        # Replace with your IANA timezone
+
+[google]
+token_file = "/var/lib/morning-tickets/authorized-user.json"
+calendar_ids = ["primary"]  # Or list specific Calendar IDs; [] disables calendars
+task_list_ids = []           # [] discovers all lists; or list specific Tasks IDs
+
+[printer]
+host = "192.168.1.114"
+port = 9100
+columns = 48            # Native font A on 80 mm paper; adjust after a test print
+code_page = 19          # ESC t selector; verify against your printer's table
+encoding = "cp858"      # Must match the table selected by code_page
+feed_lines = 4           # Advance before every cut
+post_cut_feed_lines = 2  # Advance after the final full cut only
+task_ticket_dots = 640        # Nominal 80 mm length at 203 dpi; adjust after measuring
+task_cutter_offset_dots = 96  # Head-to-cutter estimate; tune to center task content
+timeout_seconds = 10
+
+[run]
+database = "/var/lib/morning-tickets/history.sqlite3"
+catch_up_cutoff = "12:00"  # Exclusive local cutoff (must be after 08:00)
